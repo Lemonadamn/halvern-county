@@ -69,6 +69,14 @@
   window.addEventListener("resize", onScroll);
   apply();
 
+  /* ── 涂改条：点一下抬起来，看到被盖住的日期 ─────── */
+  var firstRec = document.getElementById("firstRecord");
+  if (firstRec) {
+    firstRec.addEventListener("click", function () {
+      firstRec.classList.toggle("open");
+    });
+  }
+
   /* ── 伪人鉴定测试 ─────────────────────────────── */
   var btnStart = document.getElementById("testStart");
   var btnStop = document.getElementById("testStop");
