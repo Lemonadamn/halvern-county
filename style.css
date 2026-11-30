@@ -197,3 +197,26 @@ body.night .masthead { background: linear-gradient(180deg, #1a0b08 0%, #08060a 1
   .contact { display: none; }
   .mainnav a { padding: 10px 13px; font-size: 12.5px; }
 }
+
+/* ── 伪人简介 ─────────────────────────── */
+.know { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+.know-item { background: var(--panel-2); border: 1px solid var(--line); border-top: 2px solid var(--gold-dim); padding: 18px 20px; }
+.know-item h4 { font-family: var(--serif); font-size: 17px; margin: 0 0 8px; color: #e9dcc6; font-weight: 700; letter-spacing: .06em; }
+.know-item p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+.know-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.know-col { background: var(--panel-2); border: 1px solid var(--line); padding: 18px 22px; }
+.know-col .col-title { margin: 0 0 10px; font-family: var(--serif); font-size: 15px; letter-spacing: .1em; color: var(--ink-3); }
+.know-col ul { margin: 0; padding-left: 18px; }
+.know-col li { font-size: 14px; color: var(--ink-2); padding: 5px 0; }
+.know-col.does { border-left: 3px solid var(--alert); }
+.know-col.does .col-title { color: #cf9583; }
+.know-col.not { border-left: 3px solid var(--gold-dim); }
+.know-col.not .col-title { color: var(--gold); }
+
+.know-warn { margin: 20px 0 0; background: #160b08; border-left: 3px solid var(--alert); padding: 13px 18px; font-size: 14.5px; color: #cfad9e; }
+.know-warn b { color: #e8a38f; margin-right: 10px; letter-spacing: .06em; }
+
+@media (max-width: 920px) {
+  .know, .know-two { grid-template-columns: 1fr; }
+}
