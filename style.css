@@ -200,3 +200,12 @@ body.night .seal { border-color: #7a3a2a; color: #d08a70; }
   .contact { display: none; }
   .mainnav a { padding: 10px 13px; font-size: 12px; }
 }
+
+/* 鉴定图 */
+.ident-figure { margin: 0 0 26px; border: 1px solid var(--line); background: #0a0c0f; }
+.ident-figure img { display: block; width: 100%; height: auto; }
+.ident-figure figcaption {
+  padding: 9px 14px; font-size: 11.5px; color: var(--ink-3);
+  border-top: 1px solid var(--line); letter-spacing: .06em;
+  font-family: ui-monospace, Consolas, monospace;
+}
