@@ -181,17 +181,99 @@ body::after {
   .chapter { padding: 10vh 22px; }
 }
 
-/* ── 侵蚀时浮现的背景脸 ─────────────────── */
+/* ── 背景大脸：只在雪花帧之后出现，闪烁不定 ─── */
 .bgface {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: url("img/bg-face.png") center 20% / cover no-repeat;
-  opacity: calc(max(0, var(--p) - .12) * .5);
-  filter: blur(calc(6px - var(--p) * 6px)) contrast(1.15);
+  background: url("img/bg-face.png") center 22% / cover no-repeat;
+  opacity: 0;
+  filter: contrast(1.25) blur(2px);
   mix-blend-mode: screen;
-  transition: opacity .6s linear;
 }
-body.snowed .bgface { opacity: calc(max(0, var(--p) - .02) * .62); }
+body.face-on .bgface {
+  animation: faceDrift 11s ease-in-out infinite alternate;
+}
+@keyframes faceFlicker {
+  0%   { opacity: 0; }
+  2%   { opacity: .14; }
+  4%   { opacity: 0; }
+  7%   { opacity: .21; }
+  9%   { opacity: .03; }
+  13%  { opacity: .27; }
+  17%  { opacity: 0; }
+  21%  { opacity: .17; }
+  26%  { opacity: .05; }
+  31%  { opacity: .24; }
+  37%  { opacity: 0; }
+  43%  { opacity: .3; }
+  47%  { opacity: .04; }
+  55%  { opacity: .19; }
+  61%  { opacity: 0; }
+  67%  { opacity: .26; }
+  71%  { opacity: .02; }
+  78%  { opacity: .22; }
+  84%  { opacity: .07; }
+  90%  { opacity: .18; }
+  96%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes faceDrift {
+  from { transform: scale(1.02) translate(0, 0); }
+  to   { transform: scale(1.08) translate(-1.2%, -1%); }
+}
 main, .foot { position: relative; z-index: 2; }
+
+/* ── 结尾突脸 ───────────────────────────── */
+.shatter {
+  position: fixed; inset: 0; z-index: 9999; background: #04060a;
+  display: grid; place-items: center; overflow: hidden;
+  opacity: 0; pointer-events: none;
+}
+.shatter.show { opacity: 1; pointer-events: auto; }
+.shatter .flash {
+  position: absolute; inset: 0; background: #fff; opacity: 0;
+}
+.shatter.show .flash { animation: flashHit .42s ease-out forwards; }
+@keyframes flashHit { 0% { opacity: .95; } 100% { opacity: 0; } }
+
+.shatter-face {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform: scale(.18);
+}
+.shatter.show .shatter-face { animation: lunge 1.05s cubic-bezier(.16, .9, .12, 1) forwards; }
+@keyframes lunge {
+  0%   { transform: scale(.18) rotate(-2deg); filter: blur(6px); }
+  55%  { transform: scale(1.05) rotate(1deg); filter: blur(1px); }
+  70%  { transform: scale(1.12) rotate(-.6deg); }
+  100% { transform: scale(1.28) rotate(.4deg); filter: blur(0); }
+}
+.shatter-face img { width: 100%; height: 100%; object-fit: cover; }
+
+.shatter-glass { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.shatter.show .shatter-glass { animation: glassIn .5s .12s ease-out forwards, glassShake 3s .6s steps(1, end) infinite; }
+@keyframes glassIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+@keyframes glassShake {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  93% { transform: translate(-3px, 2px); }
+  95% { transform: translate(3px, -2px); }
+  97% { transform: translate(-2px, -1px); }
+}
+.shatter-glass polyline { fill: none; stroke: #eef3fa; stroke-width: .34; opacity: .85; }
+.shatter-glass polygon { fill: none; stroke: #cfd8e3; stroke-width: .22; opacity: .45; }
+
+.shatter-text {
+  position: absolute; bottom: 12vh; margin: 0; text-align: center;
+  font-family: var(--serif); font-size: clamp(22px, 4vw, 40px); letter-spacing: .3em;
+  color: #d9c3c0; opacity: 0;
+}
+.shatter.show .shatter-text { animation: textIn .8s 1.4s ease-out forwards; }
+@keyframes textIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.shatter-close {
+  position: absolute; bottom: 6vh; right: 6vw; border: 1px solid #3a2b2b; background: transparent;
+  color: #8f7c76; font-family: var(--sans); font-size: 12px; letter-spacing: .14em;
+  padding: 6px 14px; cursor: pointer; opacity: 0;
+}
+.shatter.show .shatter-close { animation: textIn .6s 2.4s ease-out forwards; }
 
 /* ── 对照卡（两张） ──────────────────────── */
 .card-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; margin: 26px 0 30px; }
