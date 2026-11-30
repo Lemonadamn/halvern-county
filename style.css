@@ -328,3 +328,21 @@ main, .foot { position: relative; z-index: 2; }
 .screen.is-snow .screen-noise { opacity: .95; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 2px); }
 .screen.is-snow { background: #0a0a0c; }
 .foot-credit { color: #6b7d93; font-size: 11px; }
+
+/* ── 涂改条（长条打码） ─────────────────── */
+.redact {
+  position: relative; display: inline-block; padding: 0 .35em;
+  cursor: help; outline: none;
+}
+.redact i { font-style: normal; color: #cbb9a2; letter-spacing: .06em; }
+.redact b {
+  position: absolute; left: -.1em; right: -.1em; top: -.06em; bottom: -.12em;
+  background: #05070a; border-top: 1px solid #1b232e; border-bottom: 1px solid #1b232e;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6);
+  transition: transform .22s ease, opacity .22s ease;
+}
+.redact b::after {
+  content: ""; position: absolute; inset: 35% 8%; background: rgba(255,255,255,.04);
+}
+.redact:hover b, .redact:focus b, .redact.open b { transform: translateY(-58%) scaleY(.34); opacity: .8; }
+.redact:focus-visible { box-shadow: 0 0 0 1px var(--gold-dim); }
