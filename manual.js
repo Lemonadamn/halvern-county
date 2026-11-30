@@ -13,6 +13,7 @@
 
   var ECHOES = ["", "附近有脚步声", "有人在看这一页", "它读得比你快", "你不必再往下", "已经太晚了"];
   var erosionBoost = 0;          // 测试进行到雪花时提前的进度
+  var finalFired = false;        // 结尾突脸只触发一次
   var lastP = -1;
   var ticking = false;
 
@@ -34,6 +35,14 @@
     if (mEcho) {
       var idx = Math.min(ECHOES.length - 1, Math.floor(p * ECHOES.length));
       mEcho.textContent = p > 0.35 ? ECHOES[idx] : "";
+    }
+
+    if (document.body.classList.contains("face-on")) startFaceFlicker();
+
+    // 拉到最后一页：打碎屏幕
+    if (p >= 0.975 && !finalFired) {
+      finalFired = true;
+      jumpScare();
     }
 
     targets.forEach(function (el) {
@@ -145,7 +154,8 @@
 
     if (f.snow) {
       // 雪花 = 第二型，侵蚀从此开始（提前）
-      document.body.classList.add("snowed");
+      document.body.classList.add("face-on");
+      startFaceFlicker();
       erosionBoost = Math.max(erosionBoost, 0.12);
       lastP = -1;
       apply();
@@ -175,6 +185,113 @@
       note.textContent = "测试结束。您已通过。多出来的那一位，已被登记。";
     }
   }
+
+  /* ── 结尾：打碎屏幕突脸 ─────────────────────── */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 背景脸闪烁：用 JS 驱动，保证任何浏览器都在闪 */
+  var faceTimer = null;
+  function startFaceFlicker() {
+    var el = document.querySelector(".bgface");
+    if (!el || faceTimer) return;
+    function step() {
+      var r = Math.random();
+      var op = r < 0.34 ? 0 : (r < 0.72 ? 0.06 + Math.random() * 0.1 : 0.14 + Math.random() * 0.16);
+      el.style.opacity = op.toFixed(3);
+      faceTimer = setTimeout(step, 110 + Math.random() * 320);
+    }
+    step();
+  }
+
+  function buildCracks() {
+    var svg = document.getElementById("shatterGlass");
+    if (!svg || svg.dataset.built) return;
+    var html = "";
+    var N = 20;
+    for (var i = 0; i < N; i++) {
+      var a = (i / N) * Math.PI * 2 + Math.random() * 0.12;
+      var r1 = 10 + Math.random() * 12;
+      var r2 = 55 + Math.random() * 70;
+      var x1 = 50 + Math.cos(a) * r1, y1 = 50 + Math.sin(a) * r1;
+      var xm = 50 + Math.cos(a + 0.07) * (r1 + r2) / 2, ym = 50 + Math.sin(a + 0.07) * (r1 + r2) / 2;
+      var x2 = 50 + Math.cos(a) * (r1 + r2), y2 = 50 + Math.sin(a) * (r1 + r2);
+      html += "<polyline points='" + x1.toFixed(2) + "," + y1.toFixed(2) + " " +
+        xm.toFixed(2) + "," + ym.toFixed(2) + " " + x2.toFixed(2) + "," + y2.toFixed(2) + "'/>";
+    }
+    for (var k = 1; k <= 3; k++) {
+      var pts = [];
+      var R = 9 * k + 4;
+      for (var n = 0; n <= 26; n++) {
+        var ang = (n / 26) * Math.PI * 2;
+        var rr = R * (0.8 + Math.random() * 0.45);
+        pts.push((50 + Math.cos(ang) * rr).toFixed(2) + "," + (50 + Math.sin(ang) * rr * 0.85).toFixed(2));
+      }
+      html += "<polygon points='" + pts.join(" ") + "'/>";
+    }
+    svg.innerHTML = html;
+    svg.dataset.built = "1";
+  }
+
+  function burst() {
+    if (reduceMotion) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var t = ctx.currentTime;
+
+      var len = Math.floor(ctx.sampleRate * 0.45);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      var g = ctx.createGain();
+      g.gain.value = 0.32;
+      src.connect(g).connect(ctx.destination);
+      src.start(t);
+
+      var osc = ctx.createOscillator();
+      var og = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(72, t);
+      osc.frequency.exponentialRampToValueAtTime(34, t + 0.6);
+      og.gain.setValueAtTime(0.0001, t);
+      og.gain.exponentialRampToValueAtTime(0.34, t + 0.02);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+      osc.connect(og).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.8);
+
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1600);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function closeShatter() {
+    var el = document.getElementById("shatter");
+    if (!el) return;
+    el.classList.remove("show");
+    document.body.style.overflow = "";
+    setTimeout(function () { el.hidden = true; }, 700);
+  }
+
+  function jumpScare() {
+    var el = document.getElementById("shatter");
+    if (!el) return;
+    buildCracks();
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { el.classList.add("show"); });
+    burst();
+    var close = document.getElementById("shatterClose");
+    if (close) close.addEventListener("click", closeShatter, { once: true });
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { closeShatter(); document.removeEventListener("keydown", esc); }
+    });
+    setTimeout(closeShatter, reduceMotion ? 3500 : 9000);
+  }
+
+  window.__jumpScare = jumpScare;   // 便于调试/预览
 
   btnStart.addEventListener("click", function () {
     stopFlag = false;
