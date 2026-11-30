@@ -1,4 +1,4 @@
-// Halvern County — page behaviour
+// 哈尔文县 —— 页面行为
 (function () {
   "use strict";
 
@@ -66,7 +66,7 @@
   /* switchboard */
   var hot = document.querySelector(".contact b");
   if (hot) {
-    hot.title = "Click to call";
+    hot.title = "点击拨号";
     hot.addEventListener("click", function () {
       if (hot.dataset.tapped) return;
       hot.dataset.tapped = "1";
@@ -74,7 +74,7 @@
       var night = h >= 22 || h < 4;
       hot.insertAdjacentHTML("afterend",
         "<small style='display:block;color:#c08a6a'>" +
-        (night ? "The line is recording. It is not ringing in the building." : "Please call during office hours.") +
+        (night ? "线路仅录音，楼内不会响铃。" : "请在办公时间拨打。") +
         "</small>");
     });
   }
