@@ -180,3 +180,69 @@ body::after {
   .watcher { width: 110px; height: 143px; right: -30px; }
   .chapter { padding: 10vh 22px; }
 }
+
+/* ── 侵蚀时浮现的背景脸 ─────────────────── */
+.bgface {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: url("img/bg-face.png") center 20% / cover no-repeat;
+  opacity: calc(max(0, var(--p) - .12) * .5);
+  filter: blur(calc(6px - var(--p) * 6px)) contrast(1.15);
+  mix-blend-mode: screen;
+  transition: opacity .6s linear;
+}
+body.snowed .bgface { opacity: calc(max(0, var(--p) - .02) * .62); }
+main, .foot { position: relative; z-index: 2; }
+
+/* ── 对照卡（两张） ──────────────────────── */
+.card-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; margin: 26px 0 30px; }
+.card-pair .card { margin: 0; }
+.card img { display: block; width: 100%; height: auto; }
+
+/* ── 伪人鉴定测试 ────────────────────────── */
+.chapter.test { max-width: 900px; }
+.player { margin: 26px 0 10px; }
+.screen {
+  position: relative; aspect-ratio: 4 / 3; background: #04060a;
+  border: 1px solid var(--line); overflow: hidden;
+  display: grid; place-items: center;
+}
+.screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.screen-noise {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.045) 0 1px, transparent 1px 3px);
+  opacity: .5; mix-blend-mode: overlay;
+}
+.screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,.75) 100%);
+}
+.frame-cap {
+  position: absolute; left: 0; right: 0; bottom: 42px; margin: 0;
+  text-align: center; font-size: 14px; letter-spacing: .14em; color: #dcd3c6;
+  text-shadow: 0 1px 6px #000;
+}
+.frame-no {
+  position: absolute; left: 14px; top: 12px; margin: 0;
+  font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #7d7466; letter-spacing: .12em;
+}
+.screen .rec { position: absolute; right: 14px; top: 12px; color: #b3341f; font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+
+.controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.btn {
+  background: var(--alert); color: #f6e9e3; border: 0; padding: 9px 22px;
+  font-family: var(--sans); font-size: 14px; letter-spacing: .1em; cursor: pointer;
+}
+.btn:hover { background: #8f2a1a; }
+.btn:disabled { background: #2a2a2a; color: #777; cursor: default; }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+.btn.ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
+.hint { font-size: 12px; color: var(--ink-3); }
+.test-note { margin: 14px 0 0; font-size: 13.5px; color: #b98d80; min-height: 1.4em; }
+
+@media (max-width: 900px) {
+  .card-pair { grid-template-columns: 1fr; }
+}
+/* 雪花帧：更亮的噪点、更强的底色 */
+.screen.is-snow .screen-noise { opacity: .95; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 2px); }
+.screen.is-snow { background: #0a0a0c; }
+.foot-credit { color: #6b7d93; font-size: 11px; }
