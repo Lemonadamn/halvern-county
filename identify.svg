@@ -1,104 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="ui-monospace, Consolas, monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Microsoft YaHei, PingFang SC, sans-serif">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#1a2028" stroke-width="1"/>
+      <path d="M40 0H0V40" fill="none" stroke="#152438" stroke-width="1"/>
     </pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c0e12" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0c0e12" stop-opacity="0.9"/>
-    </linearGradient>
   </defs>
 
-  <rect width="1200" height="660" fill="#0c0e12"/>
-  <rect width="1200" height="660" fill="url(#grid)" opacity="0.6"/>
-  <rect x="0.5" y="0.5" width="1199" height="659" fill="none" stroke="#2a3037"/>
+  <rect width="1200" height="660" fill="#0a1220"/>
+  <rect width="1200" height="660" fill="url(#grid)" opacity="0.55"/>
+  <rect x="0.5" y="0.5" width="1199" height="659" fill="none" stroke="#24334a"/>
 
-  <!-- header -->
-  <text x="40" y="46" fill="#8a7043" font-size="12" letter-spacing="3">HALVERN COUNTY SHERIFF'S OFFICE</text>
-  <text x="40" y="70" fill="#e7e2d8" font-size="20" letter-spacing="1">FIELD REFERENCE 04-B · VISITOR CLASSIFICATION</text>
-  <text x="1160" y="46" fill="#6e6a62" font-size="11" text-anchor="end" letter-spacing="2">REV. 2026-11</text>
-  <text x="1160" y="70" fill="#6e6a62" font-size="11" text-anchor="end" letter-spacing="2">NOT FOR PUBLIC DISTRIBUTION</text>
-  <line x1="40" y1="90" x2="1160" y2="90" stroke="#2a3037"/>
-
-  <!-- column labels -->
-  <text x="300" y="106" fill="#c8a05a" font-size="13" text-anchor="middle" letter-spacing="3">A · RESIDENT</text>
-  <text x="300" y="126" fill="#6e6a62" font-size="11" text-anchor="middle">matches on all six markers</text>
-  <text x="820" y="106" fill="#b4341f" font-size="13" text-anchor="middle" letter-spacing="3">B · ALTERNATE</text>
-  <text x="820" y="126" fill="#6e6a62" font-size="11" text-anchor="middle">two or more markers present</text>
+  <!-- 页眉 -->
+  <text x="40" y="46" fill="#8f7420" font-size="12" letter-spacing="2">哈尔文县警长办公室</text>
+  <text x="40" y="72" fill="#e9eef6" font-size="21" letter-spacing="1">现场参考卡 04-B · 来访者分类</text>
+  <text x="1160" y="46" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">修订 2026-11</text>
+  <text x="1160" y="72" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">不对外公开</text>
+  <line x1="40" y1="92" x2="1160" y2="92" stroke="#24334a"/>
 
   <g transform="translate(0,30)">
-  <!-- ===== figure A ===== -->
-  <g>
-    <!-- shadow -->
-    <ellipse cx="300" cy="512" rx="86" ry="14" fill="#000" opacity="0.55"/>
-    <!-- legs -->
-    <path d="M282 400 L272 500" stroke="#c8a05a" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <path d="M318 400 L328 500" stroke="#c8a05a" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <!-- torso -->
-    <path d="M300 196 C266 196 250 226 248 266 L248 392 C248 402 254 408 264 408 L336 408 C346 408 352 402 352 392 L352 266 C350 226 334 196 300 196 Z"
-          fill="none" stroke="#c8a05a" stroke-width="3"/>
-    <!-- arms -->
-    <path d="M252 236 C236 268 232 312 234 352" stroke="#c8a05a" stroke-width="3" fill="none"/>
-    <path d="M348 236 C364 268 368 312 366 352" stroke="#c8a05a" stroke-width="3" fill="none"/>
-    <!-- head -->
-    <circle cx="300" cy="152" r="42" fill="none" stroke="#c8a05a" stroke-width="3"/>
-    <!-- face -->
-    <circle cx="286" cy="146" r="3.4" fill="#c8a05a"/>
-    <circle cx="314" cy="146" r="3.4" fill="#c8a05a"/>
-    <path d="M288 168 Q300 176 312 168" stroke="#c8a05a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <!-- breathing arrow -->
-    <path d="M368 300 L392 300" stroke="#6e6a62" stroke-width="1.4" marker-end=""/>
-    <path d="M392 300 L392 286" stroke="#6e6a62" stroke-width="1.4"/>
-    <text x="400" y="296" fill="#6e6a62" font-size="11">breathing</text>
-    <!-- marker ticks -->
-    <circle cx="238" cy="512" r="3" fill="#c8a05a"/>
-  </g>
+    <!-- 列标题 -->
+    <text x="300" y="76" fill="#c9a227" font-size="14" text-anchor="middle" letter-spacing="3">甲 · 居民</text>
+    <text x="300" y="98" fill="#6b7d93" font-size="11" text-anchor="middle">六项全部符合</text>
+    <text x="820" y="76" fill="#b3341f" font-size="14" text-anchor="middle" letter-spacing="3">乙 · 伪人</text>
+    <text x="820" y="98" fill="#6b7d93" font-size="11" text-anchor="middle">命中两项或以上</text>
 
-  <!-- ===== figure B ===== -->
-  <g>
-    <!-- shadow, leading -->
-    <ellipse cx="742" cy="512" rx="92" ry="15" fill="#000" opacity="0.7"/>
-    <ellipse cx="742" cy="512" rx="92" ry="15" fill="none" stroke="#b4341f" stroke-width="1" opacity="0.5"/>
-    <!-- legs: feet stop above the threshold line -->
-    <path d="M802 400 L796 488" stroke="#b4341f" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <path d="M838 400 L846 484" stroke="#b4341f" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <!-- torso -->
-    <path d="M820 196 C786 196 770 226 768 266 L768 392 C768 402 774 408 784 408 L856 408 C866 408 872 402 872 392 L872 266 C870 226 854 196 820 196 Z"
-          fill="none" stroke="#b4341f" stroke-width="3"/>
-    <!-- arms: one slightly too long -->
-    <path d="M772 236 C756 268 752 316 756 366" stroke="#b4341f" stroke-width="3" fill="none"/>
-    <path d="M868 236 C884 268 888 316 886 356" stroke="#b4341f" stroke-width="3" fill="none"/>
-    <!-- head -->
-    <circle cx="820" cy="152" r="42" fill="none" stroke="#b4341f" stroke-width="3"/>
-    <!-- eyes: fixed, no blink -->
-    <path d="M798 146 H812" stroke="#b4341f" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M828 146 H842" stroke="#b4341f" stroke-width="3.4" stroke-linecap="round"/>
-    <!-- mouth: flat, slightly too wide -->
-    <path d="M800 172 H840" stroke="#b4341f" stroke-width="2" stroke-linecap="round"/>
+    <!-- 甲 -->
+    <g>
+      <ellipse cx="300" cy="512" rx="86" ry="14" fill="#000" opacity="0.55"/>
+      <path d="M282 400 L272 500" stroke="#c9a227" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M318 400 L328 500" stroke="#c9a227" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M300 196 C266 196 250 226 248 266 L248 392 C248 402 254 408 264 408 L336 408 C346 408 352 402 352 392 L352 266 C350 226 334 196 300 196 Z"
+            fill="none" stroke="#c9a227" stroke-width="3"/>
+      <path d="M252 236 C236 268 232 312 234 352" stroke="#c9a227" stroke-width="3" fill="none"/>
+      <path d="M348 236 C364 268 368 312 366 352" stroke="#c9a227" stroke-width="3" fill="none"/>
+      <circle cx="300" cy="152" r="42" fill="none" stroke="#c9a227" stroke-width="3"/>
+      <circle cx="286" cy="146" r="3.4" fill="#c9a227"/>
+      <circle cx="314" cy="146" r="3.4" fill="#c9a227"/>
+      <path d="M288 168 Q300 176 312 168" stroke="#c9a227" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M368 300 L392 300 M392 300 L392 286" stroke="#5c6b80" stroke-width="1.4"/>
+      <text x="400" y="296" fill="#5c6b80" font-size="12">有呼吸</text>
+    </g>
 
-    <!-- threshold line -->
-    <line x1="640" y1="500" x2="1000" y2="500" stroke="#6e6a62" stroke-width="1" stroke-dasharray="6 5"/>
-    <text x="640" y="520" fill="#6e6a62" font-size="10" letter-spacing="2">THRESHOLD</text>
+    <!-- 乙 -->
+    <g>
+      <ellipse cx="742" cy="512" rx="92" ry="15" fill="#000" opacity="0.7"/>
+      <ellipse cx="742" cy="512" rx="92" ry="15" fill="none" stroke="#b3341f" stroke-width="1" opacity="0.5"/>
+      <path d="M802 400 L796 488" stroke="#b3341f" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M838 400 L846 484" stroke="#b3341f" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M820 196 C786 196 770 226 768 266 L768 392 C768 402 774 408 784 408 L856 408 C866 408 872 402 872 392 L872 266 C870 226 854 196 820 196 Z"
+            fill="none" stroke="#b3341f" stroke-width="3"/>
+      <path d="M772 236 C756 268 752 316 756 366" stroke="#b3341f" stroke-width="3" fill="none"/>
+      <path d="M868 236 C884 268 888 316 886 356" stroke="#b3341f" stroke-width="3" fill="none"/>
+      <circle cx="820" cy="152" r="42" fill="none" stroke="#b3341f" stroke-width="3"/>
+      <path d="M798 146 H812" stroke="#b3341f" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M828 146 H842" stroke="#b3341f" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M800 172 H840" stroke="#b3341f" stroke-width="2" stroke-linecap="round"/>
 
-    <!-- callouts -->
-    <g fill="#8a7043" font-size="11">
-      <line x1="906" y1="146" x2="988" y2="126" stroke="#4a443c" stroke-width="1"/>
-      <text x="994" y="130">01 · NO BLINK</text>
-      <line x1="906" y1="172" x2="988" y2="180" stroke="#4a443c" stroke-width="1"/>
-      <text x="994" y="184">02 · MOUTH TOO WIDE</text>
-      <line x1="742" y1="512" x2="742" y2="556" stroke="#4a443c" stroke-width="1"/><line x1="742" y1="556" x2="690" y2="556" stroke="#4a443c" stroke-width="1"/>
-      <text x="684" y="552" text-anchor="end">03 · SHADOW LEADS</text>
-      <line x1="886" y1="356" x2="988" y2="340" stroke="#4a443c" stroke-width="1"/>
-      <text x="994" y="344">04 · ARM TOO LONG</text>
-      <line x1="846" y1="484" x2="988" y2="470" stroke="#4a443c" stroke-width="1"/>
-      <text x="994" y="474">05 · WILL NOT CROSS</text>
+      <line x1="640" y1="500" x2="1000" y2="500" stroke="#5c6b80" stroke-width="1" stroke-dasharray="6 5"/>
+      <text x="640" y="520" fill="#5c6b80" font-size="11" letter-spacing="2">门　槛</text>
+
+      <g fill="#8f7420" font-size="12.5">
+        <line x1="906" y1="146" x2="988" y2="126" stroke="#3a4a60" stroke-width="1"/>
+        <text x="994" y="130">01 · 不眨眼</text>
+        <line x1="906" y1="172" x2="988" y2="182" stroke="#3a4a60" stroke-width="1"/>
+        <text x="994" y="186">02 · 嘴过宽</text>
+        <line x1="886" y1="356" x2="988" y2="340" stroke="#3a4a60" stroke-width="1"/>
+        <text x="994" y="344">04 · 手臂过长</text>
+        <line x1="846" y1="484" x2="988" y2="470" stroke="#3a4a60" stroke-width="1"/>
+        <text x="994" y="474">05 · 不跨门槛</text>
+        <line x1="742" y1="512" x2="742" y2="556" stroke="#3a4a60" stroke-width="1"/>
+        <line x1="742" y1="556" x2="690" y2="556" stroke="#3a4a60" stroke-width="1"/>
+        <text x="684" y="552" text-anchor="end">03 · 影子先动</text>
+      </g>
     </g>
   </g>
-  </g>
 
-  <!-- footer strip -->
-  <line x1="40" y1="596" x2="1160" y2="596" stroke="#2a3037"/>
-  <rect x="40" y="610" width="10" height="10" fill="#b4341f"/>
-  <text x="60" y="620" fill="#c9a99a" font-size="12" letter-spacing="2">TWO OR MORE MARKERS — RETURN INSIDE. DO NOT SPEAK. WAIT FOR THREE CIRCLES OF LIGHT.</text>
-  <text x="1160" y="620" fill="#6e6a62" font-size="11" text-anchor="end" letter-spacing="2">FIGURE 1</text>
+  <!-- 页脚 -->
+  <line x1="40" y1="596" x2="1160" y2="596" stroke="#24334a"/>
+  <rect x="40" y="610" width="10" height="10" fill="#b3341f"/>
+  <text x="60" y="620" fill="#cfad9e" font-size="13" letter-spacing="1">命中两项或以上 —— 退回室内，不要说话，等手电画过三圈。</text>
+  <text x="1160" y="620" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">图 1</text>
 </svg>
