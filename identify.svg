@@ -9,62 +9,57 @@
   <rect width="1200" height="660" fill="url(#grid)" opacity="0.55"/>
   <rect x="0.5" y="0.5" width="1199" height="659" fill="none" stroke="#24334a"/>
 
-  <!-- 页眉 -->
   <text x="40" y="46" fill="#8f7420" font-size="12" letter-spacing="2">哈尔文县警长办公室</text>
   <text x="40" y="72" fill="#e9eef6" font-size="21" letter-spacing="1">现场参考卡 04-B · 来访者分类</text>
   <text x="1160" y="46" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">修订 2026-11</text>
   <text x="1160" y="72" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">不对外公开</text>
   <line x1="40" y1="92" x2="1160" y2="92" stroke="#24334a"/>
 
-  <!-- 列标题 -->
-  <text x="300" y="132" fill="#c9a227" font-size="14" text-anchor="middle" letter-spacing="3">甲 · 居民</text>
-  <text x="300" y="154" fill="#6b7d93" font-size="11" text-anchor="middle">六项全部符合</text>
+  <text x="290" y="132" fill="#c9a227" font-size="14" text-anchor="middle" letter-spacing="3">甲 · 居民</text>
+  <text x="290" y="154" fill="#6b7d93" font-size="11" text-anchor="middle">六项全部符合</text>
   <text x="820" y="132" fill="#b3341f" font-size="14" text-anchor="middle" letter-spacing="3">乙 · 伪人</text>
   <text x="820" y="154" fill="#6b7d93" font-size="11" text-anchor="middle">命中两项或以上</text>
 
-  <!-- 甲：标准公共标识小人 -->
+  <!-- 甲：标准公共标识 -->
   <g fill="#c9a227">
-    <ellipse cx="300" cy="512" rx="88" ry="13" fill="#000" opacity="0.55"/>
-    <circle cx="300" cy="222" r="27"/>
-    <path d="M266 256 L334 256 L342 376 L258 376 Z"/>
-    <path d="M264 262 L246 366 L228 362 L248 258 Z"/>
-    <path d="M336 262 L354 366 L372 362 L352 258 Z"/>
-    <path d="M262 376 L292 376 L286 500 L254 500 Z"/>
-    <path d="M308 376 L338 376 L346 500 L314 500 Z"/>
+    <ellipse cx="290" cy="512" rx="88" ry="13" fill="#000" opacity="0.55"/>
+    <circle cx="290" cy="222" r="27"/>
+    <path d="M256 256 L324 256 L332 376 L248 376 Z"/>
+    <path d="M254 262 L236 366 L218 362 L238 258 Z"/>
+    <path d="M326 262 L344 366 L362 362 L342 258 Z"/>
+    <path d="M252 376 L282 376 L276 500 L244 500 Z"/>
+    <path d="M298 376 L328 376 L336 500 L304 500 Z"/>
   </g>
 
-  <!-- 乙：同一标识，比例出错 -->
+  <!-- 乙：同一标识，比例严重出错 -->
   <g fill="#b3341f">
-    <ellipse cx="762" cy="512" rx="94" ry="14" fill="#000" opacity="0.7"/>
-    <ellipse cx="762" cy="512" rx="94" ry="14" fill="none" stroke="#b3341f" stroke-width="1" opacity="0.45"/>
-    <circle cx="820" cy="220" r="31"/>
-    <path d="M784 258 L856 258 L864 378 L776 378 Z"/>
-    <path d="M782 264 L760 392 L742 388 L766 260 Z"/>
-    <path d="M858 264 L880 392 L898 388 L874 260 Z"/>
-    <path d="M782 378 L812 378 L807 470 L775 470 Z"/>
-    <path d="M828 378 L858 378 L865 470 L833 470 Z"/>
+    <ellipse cx="690" cy="516" rx="120" ry="17" fill="#000" opacity="0.75"/>
+    <ellipse cx="690" cy="516" rx="120" ry="17" fill="none" stroke="#b3341f" stroke-width="1" opacity="0.45"/>
+    <circle cx="820" cy="206" r="44"/>
+    <path d="M792 258 L848 258 L856 380 L784 380 Z"/>
+    <path d="M790 266 L738 436 L714 428 L762 262 Z"/>
+    <path d="M850 266 L902 436 L926 428 L878 262 Z"/>
+    <path d="M792 380 L812 380 L810 464 L786 464 Z"/>
+    <path d="M828 380 L848 380 L852 464 L828 464 Z"/>
   </g>
 
-  <!-- 门槛 -->
-  <line x1="640" y1="500" x2="1010" y2="500" stroke="#5c6b80" stroke-width="1" stroke-dasharray="6 5"/>
-  <text x="640" y="520" fill="#5c6b80" font-size="11" letter-spacing="2">门　槛</text>
+  <line x1="620" y1="500" x2="1010" y2="500" stroke="#5c6b80" stroke-width="1" stroke-dasharray="6 5"/>
+  <text x="620" y="520" fill="#5c6b80" font-size="11" letter-spacing="2">门　槛</text>
 
-  <!-- 标注 -->
   <g fill="#8f7420" font-size="12.5">
-    <line x1="852" y1="220" x2="988" y2="196" stroke="#3a4a60" stroke-width="1"/>
-    <text x="994" y="200">01 · 头部偏大</text>
-    <line x1="898" y1="388" x2="988" y2="374" stroke="#3a4a60" stroke-width="1"/>
-    <text x="994" y="378">02 · 手臂过长</text>
-    <line x1="762" y1="512" x2="762" y2="556" stroke="#3a4a60" stroke-width="1"/>
-    <line x1="762" y1="556" x2="700" y2="556" stroke="#3a4a60" stroke-width="1"/>
-    <text x="694" y="552" text-anchor="end">03 · 影子先动</text>
-    <line x1="846" y1="468" x2="988" y2="470" stroke="#3a4a60" stroke-width="1"/>
-    <text x="994" y="474">04 · 不跨门槛</text>
-    <line x1="790" y1="430" x2="586" y2="470" stroke="#3a4a60" stroke-width="1"/>
-    <text x="580" y="474" text-anchor="end">05 · 双腿间距过窄</text>
+    <line x1="864" y1="206" x2="988" y2="186" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="190">01 · 头部偏大</text>
+    <line x1="926" y1="428" x2="988" y2="410" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="414">02 · 手臂过长（垂到膝下）</text>
+    <line x1="852" y1="462" x2="988" y2="462" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="466">03 · 不跨门槛</text>
+    <line x1="820" y1="430" x2="586" y2="476" stroke="#3a4a60" stroke-width="1"/>
+    <text x="580" y="480" text-anchor="end">04 · 双腿并得过紧</text>
+    <line x1="690" y1="516" x2="690" y2="560" stroke="#3a4a60" stroke-width="1"/>
+    <line x1="690" y1="560" x2="626" y2="560" stroke="#3a4a60" stroke-width="1"/>
+    <text x="620" y="556" text-anchor="end">05 · 影子先动</text>
   </g>
 
-  <!-- 页脚 -->
   <line x1="40" y1="596" x2="1160" y2="596" stroke="#24334a"/>
   <rect x="40" y="610" width="10" height="10" fill="#b3341f"/>
   <text x="60" y="620" fill="#cfad9e" font-size="13" letter-spacing="1">命中两项或以上 —— 退回室内，不要说话，等手电画过三圈。</text>
