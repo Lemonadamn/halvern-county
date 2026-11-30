@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="manual.css">
 </head>
 <body>
+<div class="bgface" aria-hidden="true"></div>
 <div class="fx-scan" aria-hidden="true"></div>
 <div class="fx-glow" aria-hidden="true"></div>
 
@@ -93,11 +94,38 @@
     <p class="ch-no">三</p>
     <h2>五处不对</h2>
     <p class="body">对照卡上的五处比例，是从四十六起接报里总结出来的。它们只在夜里出现，白天不会。</p>
-    <figure class="card">
-      <a href="identify.svg" target="_blank" rel="noopener"><img src="identify.svg" alt="县警局现场参考卡：公共标识图形绘制的居民与伪人对照"></a>
-      <figcaption>图 1 · 现场参考卡 04-B。命中两项或以上，立即退回室内。</figcaption>
-    </figure>
-    <p class="body" data-erode data-at="0.48" data-text="若对方命中两项或以上：不要指出，不要关门太用力。手电画过三圈时，请先确认那是手电，而不是它在数您的窗户。">若对方命中两项或以上：不要指出，不要关门太用力，退回屋内，关灯，等手电画过三圈。</p>
+    <div class="card-pair">
+      <figure class="card">
+        <img src="img/card-a.png" alt="现场参考卡 04-B：单个来访者身形">
+        <figcaption>图 1 · 正常身形（公共标识）</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/card-b.png" alt="现场参考卡 04-B：三种身形对照，中间头部偏大，右侧比例失衡">
+        <figcaption>图 2 · 三种异常身形。命中两项或以上，立即退回室内。</figcaption>
+      </figure>
+    </div>
+    <p class="body">若对方命中两项或以上：不要指出，不要关门太用力，退回屋内，关灯，等手电画过三圈。</p>
+  </section>
+
+  <!-- 伪人鉴定测试 -->
+  <section class="chapter test" id="test">
+    <p class="ch-no">附加</p>
+    <h2>伪人鉴定测试</h2>
+    <p class="body">以下画面取自本县 1992 年的一份录像带。共八帧，请逐帧判断：画面里哪一个是本人。</p>
+    <div class="player">
+      <div class="screen" id="screen">
+        <img id="frameImg" alt="" hidden>
+        <div class="screen-noise" aria-hidden="true"></div>
+        <p class="frame-cap" id="frameCap"></p>
+        <p class="frame-no" id="frameNo">00 / 08</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="testStart" type="button">开始测试</button>
+        <button class="btn ghost" id="testStop" type="button" disabled>停止</button>
+        <span class="hint" id="testHint">建议戴耳机。全程有轻微底噪，无法关闭。</span>
+      </div>
+    </div>
+    <p class="test-note" id="testNote"></p>
   </section>
 
   <!-- 四 -->
@@ -163,6 +191,7 @@
   <p>© 1856–2026 哈尔文县 &nbsp;|&nbsp; 站点编号 <span data-erode data-at="0.80"
      data-text="0060000 → 0000000（本县没有第二位作者）">0060000</span></p>
   <p class="foot-warn">本手册最终解释权归编写者所有。</p>
+  <p class="foot-credit">录像画面引自 The Mandela Catalogue（Alex Kister），本页为非商业同人致敬。</p>
 </footer>
 
 <script src="manual.js"></script>
