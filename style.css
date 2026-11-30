@@ -276,7 +276,7 @@ main, .foot { position: relative; z-index: 2; }
 .shatter.show .shatter-close { animation: textIn .6s 2.4s ease-out forwards; }
 
 /* ── 对照卡（两张） ──────────────────────── */
-.card-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; margin: 26px 0 30px; }
+.card-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; margin: 26px 0 30px; align-items: start; }
 .card-pair .card { margin: 0; }
 .card img { display: block; width: 100%; height: auto; }
 
@@ -346,3 +346,5 @@ main, .foot { position: relative; z-index: 2; }
 }
 .redact:hover b, .redact:focus b, .redact.open b { transform: translateY(-58%) scaleY(.34); opacity: .8; }
 .redact:focus-visible { box-shadow: 0 0 0 1px var(--gold-dim); }
+.card-pair .card { background: #060c16; }
+.card-pair .card img { max-height: 58vh; object-fit: contain; background: #060c16; }
