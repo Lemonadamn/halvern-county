@@ -16,62 +16,52 @@
   <text x="1160" y="72" fill="#6b7d93" font-size="11" text-anchor="end" letter-spacing="1">不对外公开</text>
   <line x1="40" y1="92" x2="1160" y2="92" stroke="#24334a"/>
 
-  <g transform="translate(0,30)">
-    <!-- 列标题 -->
-    <text x="300" y="76" fill="#c9a227" font-size="14" text-anchor="middle" letter-spacing="3">甲 · 居民</text>
-    <text x="300" y="98" fill="#6b7d93" font-size="11" text-anchor="middle">六项全部符合</text>
-    <text x="820" y="76" fill="#b3341f" font-size="14" text-anchor="middle" letter-spacing="3">乙 · 伪人</text>
-    <text x="820" y="98" fill="#6b7d93" font-size="11" text-anchor="middle">命中两项或以上</text>
+  <!-- 列标题 -->
+  <text x="300" y="132" fill="#c9a227" font-size="14" text-anchor="middle" letter-spacing="3">甲 · 居民</text>
+  <text x="300" y="154" fill="#6b7d93" font-size="11" text-anchor="middle">六项全部符合</text>
+  <text x="820" y="132" fill="#b3341f" font-size="14" text-anchor="middle" letter-spacing="3">乙 · 伪人</text>
+  <text x="820" y="154" fill="#6b7d93" font-size="11" text-anchor="middle">命中两项或以上</text>
 
-    <!-- 甲 -->
-    <g>
-      <ellipse cx="300" cy="512" rx="86" ry="14" fill="#000" opacity="0.55"/>
-      <path d="M282 400 L272 500" stroke="#c9a227" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path d="M318 400 L328 500" stroke="#c9a227" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path d="M300 196 C266 196 250 226 248 266 L248 392 C248 402 254 408 264 408 L336 408 C346 408 352 402 352 392 L352 266 C350 226 334 196 300 196 Z"
-            fill="none" stroke="#c9a227" stroke-width="3"/>
-      <path d="M252 236 C236 268 232 312 234 352" stroke="#c9a227" stroke-width="3" fill="none"/>
-      <path d="M348 236 C364 268 368 312 366 352" stroke="#c9a227" stroke-width="3" fill="none"/>
-      <circle cx="300" cy="152" r="42" fill="none" stroke="#c9a227" stroke-width="3"/>
-      <circle cx="286" cy="146" r="3.4" fill="#c9a227"/>
-      <circle cx="314" cy="146" r="3.4" fill="#c9a227"/>
-      <path d="M288 168 Q300 176 312 168" stroke="#c9a227" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M368 300 L392 300 M392 300 L392 286" stroke="#5c6b80" stroke-width="1.4"/>
-      <text x="400" y="296" fill="#5c6b80" font-size="12">有呼吸</text>
-    </g>
+  <!-- 甲：标准公共标识小人 -->
+  <g fill="#c9a227">
+    <ellipse cx="300" cy="512" rx="88" ry="13" fill="#000" opacity="0.55"/>
+    <circle cx="300" cy="222" r="27"/>
+    <path d="M266 256 L334 256 L342 376 L258 376 Z"/>
+    <path d="M264 262 L246 366 L228 362 L248 258 Z"/>
+    <path d="M336 262 L354 366 L372 362 L352 258 Z"/>
+    <path d="M262 376 L292 376 L286 500 L254 500 Z"/>
+    <path d="M308 376 L338 376 L346 500 L314 500 Z"/>
+  </g>
 
-    <!-- 乙 -->
-    <g>
-      <ellipse cx="742" cy="512" rx="92" ry="15" fill="#000" opacity="0.7"/>
-      <ellipse cx="742" cy="512" rx="92" ry="15" fill="none" stroke="#b3341f" stroke-width="1" opacity="0.5"/>
-      <path d="M802 400 L796 488" stroke="#b3341f" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path d="M838 400 L846 484" stroke="#b3341f" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path d="M820 196 C786 196 770 226 768 266 L768 392 C768 402 774 408 784 408 L856 408 C866 408 872 402 872 392 L872 266 C870 226 854 196 820 196 Z"
-            fill="none" stroke="#b3341f" stroke-width="3"/>
-      <path d="M772 236 C756 268 752 316 756 366" stroke="#b3341f" stroke-width="3" fill="none"/>
-      <path d="M868 236 C884 268 888 316 886 356" stroke="#b3341f" stroke-width="3" fill="none"/>
-      <circle cx="820" cy="152" r="42" fill="none" stroke="#b3341f" stroke-width="3"/>
-      <path d="M798 146 H812" stroke="#b3341f" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M828 146 H842" stroke="#b3341f" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M800 172 H840" stroke="#b3341f" stroke-width="2" stroke-linecap="round"/>
+  <!-- 乙：同一标识，比例出错 -->
+  <g fill="#b3341f">
+    <ellipse cx="762" cy="512" rx="94" ry="14" fill="#000" opacity="0.7"/>
+    <ellipse cx="762" cy="512" rx="94" ry="14" fill="none" stroke="#b3341f" stroke-width="1" opacity="0.45"/>
+    <circle cx="820" cy="220" r="31"/>
+    <path d="M784 258 L856 258 L864 378 L776 378 Z"/>
+    <path d="M782 264 L760 392 L742 388 L766 260 Z"/>
+    <path d="M858 264 L880 392 L898 388 L874 260 Z"/>
+    <path d="M782 378 L812 378 L807 470 L775 470 Z"/>
+    <path d="M828 378 L858 378 L865 470 L833 470 Z"/>
+  </g>
 
-      <line x1="640" y1="500" x2="1000" y2="500" stroke="#5c6b80" stroke-width="1" stroke-dasharray="6 5"/>
-      <text x="640" y="520" fill="#5c6b80" font-size="11" letter-spacing="2">门　槛</text>
+  <!-- 门槛 -->
+  <line x1="640" y1="500" x2="1010" y2="500" stroke="#5c6b80" stroke-width="1" stroke-dasharray="6 5"/>
+  <text x="640" y="520" fill="#5c6b80" font-size="11" letter-spacing="2">门　槛</text>
 
-      <g fill="#8f7420" font-size="12.5">
-        <line x1="906" y1="146" x2="988" y2="126" stroke="#3a4a60" stroke-width="1"/>
-        <text x="994" y="130">01 · 不眨眼</text>
-        <line x1="906" y1="172" x2="988" y2="182" stroke="#3a4a60" stroke-width="1"/>
-        <text x="994" y="186">02 · 嘴过宽</text>
-        <line x1="886" y1="356" x2="988" y2="340" stroke="#3a4a60" stroke-width="1"/>
-        <text x="994" y="344">04 · 手臂过长</text>
-        <line x1="846" y1="484" x2="988" y2="470" stroke="#3a4a60" stroke-width="1"/>
-        <text x="994" y="474">05 · 不跨门槛</text>
-        <line x1="742" y1="512" x2="742" y2="556" stroke="#3a4a60" stroke-width="1"/>
-        <line x1="742" y1="556" x2="690" y2="556" stroke="#3a4a60" stroke-width="1"/>
-        <text x="684" y="552" text-anchor="end">03 · 影子先动</text>
-      </g>
-    </g>
+  <!-- 标注 -->
+  <g fill="#8f7420" font-size="12.5">
+    <line x1="852" y1="220" x2="988" y2="196" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="200">01 · 头部偏大</text>
+    <line x1="898" y1="388" x2="988" y2="374" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="378">02 · 手臂过长</text>
+    <line x1="762" y1="512" x2="762" y2="556" stroke="#3a4a60" stroke-width="1"/>
+    <line x1="762" y1="556" x2="700" y2="556" stroke="#3a4a60" stroke-width="1"/>
+    <text x="694" y="552" text-anchor="end">03 · 影子先动</text>
+    <line x1="846" y1="468" x2="988" y2="470" stroke="#3a4a60" stroke-width="1"/>
+    <text x="994" y="474">04 · 不跨门槛</text>
+    <line x1="790" y1="430" x2="586" y2="470" stroke="#3a4a60" stroke-width="1"/>
+    <text x="580" y="474" text-anchor="end">05 · 双腿间距过窄</text>
   </g>
 
   <!-- 页脚 -->
