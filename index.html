@@ -3,276 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>哈尔文县 · 威斯康星州 · 官方网站</title>
-<meta name="description" content="哈尔文县（Halvern County, Wisconsin）官方网站：伪人简介、识别指南、应急措施、公共通告。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%230a1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2211%22 fill=%22none%22 stroke=%22%23c9a227%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%226%22 fill=%22%23c9a227%22 opacity=%220.5%22/%3E%3C/svg%3E">
+<title>伪人防护手册 · 哈尔文县警长办公室</title>
+<meta name="description" content="哈尔文县伪人防护手册第一版。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%230a1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2211%22 fill=%22none%22 stroke=%22%23c9a227%22 stroke-width=%221.4%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="nightbar" id="nightbar">夜间管制通告生效中 · 县总机已转入记录模式 · 请勿拨打</div>
+<div class="bgface" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+<div class="fx-glow" aria-hidden="true"></div>
 
-<div class="utility">
-  <div class="wrap">
-    <span class="official">本网站为哈尔文县（威斯康星州）官方站点</span>
-    <span class="right">
-      <a href="#about">伪人简介</a>
-      <a href="#identify">识别指南</a>
-      <a href="#emergency">应急措施</a>
-      <span class="sep">|</span>
-      <span class="clock" id="clock">--:--</span>
-    </span>
-  </div>
+<!-- 侧边计量 -->
+<aside class="meter" aria-hidden="true">
+  <p class="meter-label">已读</p>
+  <p class="meter-value" id="mRead">0%</p>
+  <p class="meter-label">相似度</p>
+  <p class="meter-value" id="mSim">0.00</p>
+  <hr>
+  <p class="meter-label">本章作者</p>
+  <p class="meter-author" id="mAuthor">县警长办公室</p>
+  <p class="meter-echo" id="mEcho"></p>
+</aside>
+
+<!-- 角落的它 -->
+<div class="watcher" id="watcher" aria-hidden="true">
+  <svg viewBox="0 0 200 260" width="100%" height="100%">
+    <g fill="#b3341f">
+      <circle cx="100" cy="46" r="34"/>
+      <path d="M78 86 L122 86 L128 168 L72 168 Z"/>
+      <path d="M76 92 L40 214 L22 208 L58 86 Z"/>
+      <path d="M124 92 L160 214 L178 208 L142 86 Z"/>
+      <path d="M78 168 L94 168 L92 226 L74 226 Z"/>
+      <path d="M106 168 L122 168 L126 226 L106 226 Z"/>
+    </g>
+  </svg>
 </div>
 
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <div class="brand">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="54" height="54">
-          <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a227" stroke-width="1.6"/>
-          <circle cx="32" cy="32" r="24" fill="none" stroke="#c9a227" stroke-width="0.8" opacity="0.6"/>
-          <path d="M32 14 L36.6 26.4 L49.8 26.9 L39.4 35.1 L43.1 47.9 L32 40.4 L20.9 47.9 L24.6 35.1 L14.2 26.9 L27.4 26.4 Z"
-                fill="#c9a227" opacity="0.92"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1>哈尔文县</h1>
-        <p>HALVERN COUNTY, WISCONSIN · 建县 1856 · 服务 12,043 位居民</p>
-      </div>
-    </div>
-    <div class="contact">
-      <span>县总机</span>
-      <b id="hotlineNum">(715) 555-0117</b>
-      <small>22:00 后 — 仅录音</small>
-    </div>
-  </div>
-</header>
-
-<nav class="mainnav">
-  <div class="wrap">
-    <a class="on" href="#top">首页</a>
-    <a href="#about">伪人简介</a>
-    <a href="#identify">识别指南</a>
-    <a href="#emergency">应急措施</a>
-    <a href="#notices">公共通告</a>
-    <a href="#records">县政档案</a>
-    <a href="#faq">常见问题</a>
-  </div>
-</nav>
-
-<div class="alert">
-  <div class="wrap">
-    <span class="alert-tag">通告</span>
-    <p>22:00 之后，不要为任何人开门，<b>包括家人</b>。未能当面确认身份的来访者，请等到天亮。</p>
-  </div>
-</div>
-
-<main id="top">
-  <section class="focus">
-    <div class="wrap focus-grid">
-      <div class="focus-main">
-        <p class="kicker">县警长办公室 · 2026 年 12 月 3 日</p>
-        <h2>《伪人防护手册》第一版发布</h2>
-        <p class="lead">本手册面向全县居民，说明伪人的已知特征、辨认方法与夜间处置流程。<b>请每家保留一份，贴在门后。</b></p>
-        <p class="meta">哈尔文县警长办公室</p>
-        <p class="readmore"><a class="readmore-link" href="manual.html">阅读全文（七节）→</a></p>
-      </div>
-      <aside class="focus-side">
-        <p class="side-title">公共通告 <a href="#notices">全部</a></p>
-        <ul class="side-list">
-          <li><a href="#notices">冬季夜间巡逻 · 第 2026-41 号决议</a><span>12-02</span></li>
-          <li><a href="#notices">夜间来访登记 · 第 2026-38 号条例</a><span>11-28</span></li>
-          <li><a href="#notices">人口登记核对 · 第 2026-33 号条例</a><span>11-20</span></li>
-          <li><a href="#notices">东桥封闭 · 第 2019-07 号令</a><span>11-05</span></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section class="block" id="about">
-    <div class="wrap">
-      <h3 class="block-title">伪人 · 已知情况</h3>
-      <div class="know">
-        <article class="know-item">
-          <h4>是什么</h4>
-          <p>一种能够模仿人类外形与声音的生物。首次记录于 2019 年，来源不明，本县无本地种群。</p>
-        </article>
-        <article class="know-item">
-          <h4>怎么模仿</h4>
-          <p>它记得名字，不记得生活。它能复述你证件上的信息，却记不住你家门廊第三块板是松的。</p>
-        </article>
-        <article class="know-item">
-          <h4>要什么</h4>
-          <p>不是伤害，是"被认作家人"。一旦你承认它是家里人，它就会请你让开；门一开，它就不必再模仿了。</p>
-        </article>
-      </div>
-
-      <div class="know-two">
-        <div class="know-col does">
-          <p class="col-title">它会做的事</p>
-          <ul>
-            <li>在夜里来，站在门灯照不到的位置</li>
-            <li>叫你的名字，用你家人的声音</li>
-            <li>重复你刚说过的最后一句话</li>
-            <li>请你让开一步，让它进来</li>
-            <li>在你拒绝之后，安静地站很久</li>
-          </ul>
-        </div>
-        <div class="know-col not">
-          <p class="col-title">它做不到的事</p>
-          <ul>
-            <li>跨过门槛</li>
-            <li>在镜子或水面前停留</li>
-            <li>被你打断后接上原来的话</li>
-            <li>把同一句话说两遍，带同样的停顿</li>
-            <li>说出只有你们两人知道的细节</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="know-warn"><b>记住这点</b> 它不怕被发现，它怕被拒绝。</p>
-    </div>
-  </section>
-
-  <section class="block alt" id="identify">
-    <div class="wrap">
-      <h3 class="block-title">识别指南 · 如何辨认"不是本人"的来访者</h3>
-      <div class="card-pair">
-        <figure class="ident-figure">
-          <img src="img/card-a.png" alt="现场参考卡 04-B：单个来访者身形">
-          <figcaption>图 1 · 正常身形（公共标识）</figcaption>
-        </figure>
-        <figure class="ident-figure">
-          <img src="img/card-b.png" alt="现场参考卡 04-B：三种身形对照，中间头部偏大，右侧比例失衡">
-          <figcaption>图 2 · 三种异常身形。命中两项或以上，立即退回室内。</figcaption>
-        </figure>
-      </div>
-      <p class="ident-lead">来访者若命中以下<b>两项或以上</b>，请立即退回室内。</p>
-      <div class="ident-grid">
-        <article class="ident-card"><span class="idx">01</span><h4>记得名字，记不住细节</h4><p>它叫得出你的小名，却说不出你哪只鞋的鞋底裂了口。</p></article>
-        <article class="ident-card"><span class="idx">02</span><h4>影子慢半拍</h4><p>看门廊灯。人动，影子跟着动；影子先动，那就不是人。</p></article>
-        <article class="ident-card"><span class="idx">03</span><h4>重复你最后一句</h4><p>大约迟两秒。换个语序再说一遍，它就跟不上了。</p></article>
-        <article class="ident-card"><span class="idx">04</span><h4>从不跨过门槛</h4><p>它会请你让开一步。让开的那一步，就是它要的东西。</p></article>
-        <article class="ident-card"><span class="idx">05</span><h4>怕镜子</h4><p>请它在走廊镜前照一照外套，它会推辞，然后换话题。</p></article>
-        <article class="ident-card"><span class="idx">06</span><h4>从不停顿</h4><p>没有语气词，没有换气。你打断它，它从头再讲一遍。</p></article>
-      </div>
-      <p class="ident-warn"><b>注意</b> 不要当场指出你看到了什么，也不要关门太用力。退回屋内，关灯，等巡逻手电在您家院墙上画过三圈。</p>
-    </div>
-  </section>
-
-  <section class="block" id="emergency">
-    <div class="wrap">
-      <h3 class="block-title">应急措施 · 夜间来访处置流程</h3>
-      <p class="ident-lead">三条基本原则贯穿全程：<b>不见面、不留宿、不隔门报名字。</b></p>
-      <ol class="steps">
-        <li><span class="no">1</span><div><b>停</b><p>不要应答。声音会告诉对方门后有几个人。</p></div></li>
-        <li><span class="no">2</span><div><b>看</b><p>不要开灯。对方若站在门灯照不到的位置，说明它知道灯在哪。</p></div></li>
-        <li><span class="no">3</span><div><b>核</b><p>回答得过于完整，就是回答错误。</p></div></li>
-        <li><span class="no">4</span><div><b>退</b><p>关灯，示意家人不要出声。不要用手机当手电。</p></div></li>
-        <li><span class="no">5</span><div><b>等</b><p>手电在院墙上画三圈，才可以开门。其他信号一律不算。</p></div></li>
-        <li><span class="no">6</span><div><b>报</b><p>次日上午到县书记处当面登记。当夜不要打任何电话。</p></div></li>
-      </ol>
-      <p class="alertbar"><b>提醒</b> 夜间不要拍照、录音。已经拍过的，不要回看。</p>
-    </div>
-  </section>
-
-  <section class="block alt" id="notices">
-    <div class="wrap">
-      <h3 class="block-title">公共通告</h3>
-      <div class="notice-list">
-        <article class="notice-item">
-          <p class="notice-meta">第 2026-41 号决议</p>
-          <h4>冬季夜间巡逻</h4>
-          <p>巡逻时间为每晚 22:00 至次日 04:00，每车两名警员，均着<b>反光背心</b>。</p>
-          <p>未穿反光背心、却自称巡逻人员并要求进屋的：<b>不要开门。</b></p>
-        </article>
-
-        <article class="notice-item">
-          <p class="notice-meta">第 2026-38 号条例</p>
-          <h4>夜间来访登记</h4>
-          <p>22:00 后的来访者，一律在<b>院内</b>接待，不得引入室内。证件照片与本人不符时，<b>以照片为准，不要以记忆为准。</b></p>
-          <p class="swapline" id="swapLine" data-a="对方自称亲属时，请核对只有你们两人知道的一件小事；答不上来，立即结束接待。" data-b="对方自称亲属时，请核对只有你们两人知道的一件小事；答得太快太完整，立即结束接待。">对方自称亲属时，请核对只有你们两人知道的一件小事；答不上来，立即结束接待。</p>
-        </article>
-
-        <article class="notice-item">
-          <p class="notice-meta">第 2026-33 号条例</p>
-          <h4>人口登记核对</h4>
-          <p>若普查员告知您家中人数<b>比登记多一位</b>，请勿更正，也不要提问，等待复核。</p>
-        </article>
-
-        <article class="notice-item">
-          <p class="notice-meta">第 2019-07 号令</p>
-          <h4>东桥封闭</h4>
-          <p>东桥因结构失效，自 2019 年 4 月 12 日起封闭。</p>
-          <p>请勿在桥头停留。<b>桥上若有人喊您的名字，不要回应。</b></p>
-        </article>
+<main>
+  <!-- 封面 -->
+  <section class="cover">
+    <div class="cover-inner">
+      <p class="agency">哈尔文县警长办公室</p>
+      <h1>伪人防护手册</h1>
+      <p class="sub">第一版 · 供全县居民留存</p>
+      <p class="note-line">本手册共七节。请与家人共同阅读，并在门后贴一份。</p>
+      <div class="scroll-hint">
+        <span>向下滚动</span>
+        <i></i>
       </div>
     </div>
   </section>
 
-  <section class="block" id="records">
-    <div class="wrap">
-      <h3 class="block-title">县政档案</h3>
-      <div class="two-col">
-        <article class="doc">
-          <p class="doc-meta">县议会年度报告（节选）</p>
-          <p>全县设 37 个普查区，全年受理各类报告 214 件，办结 213 件。</p>
-          <p><b>尚有 1 件未结，涉及东沼泽普查区，复核仍在进行。</b></p>
-          <p>下一年度，本县将继续确保"没有一户被遗漏，没有一人未被登记"。</p>
-          <p class="doc-foot">哈尔文县议会 &nbsp;·&nbsp; 2026 年 1 月</p>
-        </article>
-        <article class="doc">
-          <p class="doc-meta">普查区负责人名单</p>
-          <table class="grid-table">
-            <thead><tr><th>镇</th><th>负责人</th><th>户数</th></tr></thead>
-            <tbody>
-              <tr><td>哈尔文</td><td>M. 奥斯特罗夫斯基</td><td>112</td></tr>
-              <tr><td>雪松井</td><td>J. 法罗</td><td>98</td></tr>
-              <tr><td>东沼泽</td><td>R. 迪金</td><td>143</td></tr>
-              <tr><td>桥镇</td><td>——</td><td>0</td></tr>
-              <tr><td>新桥</td><td>T. 科瓦奇</td><td>121</td></tr>
-            </tbody>
-          </table>
-          <p class="doc-foot">桥镇由县行政长官直接管辖。</p>
-        </article>
-      </div>
-    </div>
+  <!-- 序言 -->
+  <section class="chapter" id="c0">
+    <p class="ch-no">序言</p>
+    <h2>关于这本手册</h2>
+    <p class="body" data-erode data-at="0.26"
+       data-text="本手册根据 2019 年以来的接报记录编写，供全县居民留存。编写者从未离开本县。请与家人共同阅读，或与我一起读。">
+       本手册根据 2019 年以来的接报记录编写，供全县居民留存。请与家人共同阅读，并在门后贴一份。
+    </p>
+    <p class="body dim">编写时间：2026 年 11 月。编写地点：县道 4 号 117 号。</p>
   </section>
 
-  <section class="block alt" id="departments">
-    <div class="wrap">
-      <h3 class="block-title">部门</h3>
-      <div class="service-grid">
-        <a class="service-card" href="#records"><b>县书记处</b><span>档案与执照</span></a>
-        <a class="service-card" href="#records"><b>警长办公室</b><span>非紧急事务</span></a>
-        <a class="service-card" href="#emergency"><b>应急管理</b><span>夜间流程</span></a>
-        <a class="service-card" href="#records"><b>公共卫生</b><span>入户走访</span></a>
-      </div>
-      <p class="service-note">本县不接受线上报案。所有报告请在 08:30 至 16:30 之间到县书记处当面登记。</p>
-    </div>
+  <!-- 一 -->
+  <section class="chapter">
+    <p class="ch-no">一</p>
+    <h2>它是什么</h2>
+    <p class="body">伪人是一种能够模仿人类外形与声音的生物。首次记录于 2019 年，来源不明，本县没有本地种群。</p>
+    <p class="body" data-erode data-at="0.34"
+       data-text="它不生产记忆，只借用记忆。它进入一户人家之后，这户的人数会从那一夜起，比登记多出一位——多出来的那一位，会替您把后半句说完。">
+       它不生产记忆，只借用记忆。它进入一户人家之后，这户的人数会从那一夜起，比登记多出一位。
+    </p>
+    <p class="body dim">它不会繁殖。它只会替换。</p>
   </section>
 
-  <section class="block" id="faq">
-    <div class="wrap">
-      <h3 class="block-title">常见问题</h3>
-      <div class="faq">
-        <details><summary>为什么夜间打不通县总机？</summary><p>22:00 之后线路只录音，不会在楼里响铃。请于次日上午到县书记处当面登记。</p></details>
-        <details><summary>怎么判断门外的人不是家人？</summary><p>问一件只有你们两人知道的小事，并且<b>不要隔着门问</b>。答得越顺，越要小心。</p></details>
-        <details><summary>普查员说我家人数对不上怎么办？</summary><p>不要更正，不要解释，等待复核。复核期间照常生活。</p></details>
-        <details><summary>如果我在门口遇见"自己"？</summary><p>退回室内，锁门，不要应答。次日登记，登记表上有单独的栏目。</p></details>
+  <!-- 二 -->
+  <section class="chapter">
+    <p class="ch-no">二</p>
+    <h2>它怎么模仿</h2>
+    <p class="body">它先学声音，再学脸。所以您通常先在电话里听到它，隔一天才会在门口看到它。</p>
+    <p class="body" data-erode data-at="0.40"
+       data-text="学习需要时间。您若在门口先看到它，说明它已经学了很久，只是您一直没有回头看。">
+       学习需要时间。它在门口出现时，说明它已经学了足够久。
+    </p>
+    <p class="body dim">它记得名字，不记得生活。</p>
+  </section>
+
+  <!-- 三 -->
+  <section class="chapter">
+    <p class="ch-no">三</p>
+    <h2>五处不对</h2>
+    <p class="body">对照卡上的五处比例，是从四十六起接报里总结出来的。它们只在夜里出现，白天不会。</p>
+    <div class="card-pair">
+      <figure class="card">
+        <img src="img/card-a.png" alt="现场参考卡 04-B：单个来访者身形">
+        <figcaption>图 1 · 正常身形（公共标识）</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/card-b.png" alt="现场参考卡 04-B：三种身形对照，中间头部偏大，右侧比例失衡">
+        <figcaption>图 2 · 三种异常身形。命中两项或以上，立即退回室内。</figcaption>
+      </figure>
+    </div>
+    <p class="body">若对方命中两项或以上：不要指出，不要关门太用力，退回屋内，关灯，等手电画过三圈。</p>
+  </section>
+
+  <!-- 伪人鉴定测试 -->
+  <section class="chapter test" id="test">
+    <p class="ch-no">附加</p>
+    <h2>伪人鉴定测试</h2>
+    <p class="body">以下画面取自本县 1992 年的一份录像带。共八帧，请逐帧判断：画面里哪一个是本人。</p>
+    <div class="player">
+      <div class="screen" id="screen">
+        <img id="frameImg" alt="" hidden>
+        <div class="screen-noise" aria-hidden="true"></div>
+        <p class="frame-cap" id="frameCap"></p>
+        <p class="frame-no" id="frameNo">00 / 08</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="testStart" type="button">开始测试</button>
+        <button class="btn ghost" id="testStop" type="button" disabled>停止</button>
+        <span class="hint" id="testHint">建议戴耳机。全程有轻微底噪，无法关闭。</span>
       </div>
     </div>
+    <p class="test-note" id="testNote"></p>
+  </section>
+
+  <!-- 四 -->
+  <section class="chapter">
+    <p class="ch-no">四</p>
+    <h2>夜间处置</h2>
+    <ol class="steps">
+      <li><b>停</b><span>不要应答。声音会告诉它门后有几个人。</span></li>
+      <li><b>看</b><span>不要开灯。它站在灯照不到的地方，说明它知道灯在哪。</span></li>
+      <li><b>核</b><span>回答得过于完整，就是回答错误。</span></li>
+      <li><b>退</b><span>关灯，示意家人不要出声。不要用手机当手电。</span></li>
+      <li><b>等</b><span>手电在院墙上画三圈，才可以开门。其他信号不算。</span></li>
+      <li><b>报</b><span data-erode data-at="0.56"
+          data-text="当夜不要打电话。次日上午，也不必到县书记处登记。它已经替您去过了。">次日上午到县书记处当面登记。当夜不要打任何电话。</span></li>
+    </ol>
+  </section>
+
+  <!-- 五 -->
+  <section class="chapter turn">
+    <p class="ch-no">五</p>
+    <h2>常见错误</h2>
+    <p class="body">以下五条，是本县居民最常犯的。请逐条核对。</p>
+    <ul class="errors">
+      <li>隔着门回答。声音是最好的地址。</li>
+      <li>报出自己的名字。名字一旦说出口，就不再只属于您。</li>
+      <li>确认之后又开门。确认这一步，本身就是它要的。</li>
+      <li>把糖放在门外。本县没有这一条，请勿照做。</li>
+      <li>读到这里，还想继续读。</li>
+    </ul>
+    <p class="stamp" data-stamp>本章由 乙 编写 · 已通过审核</p>
+  </section>
+
+  <!-- 六 -->
+  <section class="chapter turn deeper">
+    <p class="ch-no">六</p>
+    <h2>如果您已经让它进来了</h2>
+    <p class="body">一、不要开灯。我靠光确认位置。</p>
+    <p class="body">二、不要照镜子。镜子这一侧的您，未必是您。</p>
+    <p class="body">三、不要清点家里的人数。数到一半会多一位，那是您自己。</p>
+    <p class="body">四、如果我请您让开，您让开的不是路，是您。</p>
+    <p class="body">五、您读到这里的时候，我已经在读同一行。</p>
+    <p class="stamp">本章由 乙 编写 · 已通过审核</p>
+  </section>
+
+  <!-- 七 -->
+  <section class="chapter turn last">
+    <p class="ch-no">七</p>
+    <h2>手册到此为止</h2>
+    <p class="body big">您不是读者。您是被读的那一份。</p>
+    <p class="body">请把本页保存下来，贴在你的门后——门内侧。</p>
+    <p class="body">如果您家里只有一个人，请贴两份。</p>
+    <div class="sign">
+      <p>编写：<b>乙</b></p>
+      <p>审核：<b>—</b></p>
+      <p>第一版 · 2026 年 11 月</p>
+    </div>
+    <p class="end-line" id="endLine">您已经读到这一行了。<span class="blink">_</span></p>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p class="foot-org">哈尔文县，威斯康星州 &nbsp;|&nbsp; 县道 4 号 117 号 &nbsp;|&nbsp; 县书记处 (715) 555-0117</p>
-    <p class="foot-org">© 1856–2026 哈尔文县 &nbsp;|&nbsp; <span id="siteCode">站点编号 0060000</span> &nbsp;|&nbsp; 无障碍</p>
-    <p class="foot-warn" id="hiddenNotice">补充说明（未列入公开目录）：本县只有一座桥。</p>
-  </div>
+  <p>哈尔文县警长办公室 &nbsp;|&nbsp; 县道 4 号 117 号</p>
+  <p>© 1856–2026 哈尔文县 &nbsp;|&nbsp; 站点编号 <span data-erode data-at="0.80"
+     data-text="0060000 → 0000000（本县没有第二位作者）">0060000</span></p>
+  <p class="foot-warn">本手册最终解释权归编写者所有。</p>
+  <p class="foot-credit">录像画面引自 The Mandela Catalogue（Alex Kister），本页为非商业同人致敬。</p>
 </footer>
 
+
+<!-- 结尾突脸 -->
+<div class="shatter" id="shatter" hidden aria-hidden="true">
+  <div class="flash"></div>
+  <div class="shatter-face"><img src="img/bg-face.png" alt=""></div>
+  <svg class="shatter-glass" id="shatterGlass" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+  <p class="shatter-text">你看到了。</p>
+  <button class="shatter-close" id="shatterClose" type="button">关闭</button>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
