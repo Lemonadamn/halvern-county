@@ -220,3 +220,10 @@ body.night .masthead { background: linear-gradient(180deg, #1a0b08 0%, #08060a 1
 @media (max-width: 920px) {
   .know, .know-two { grid-template-columns: 1fr; }
 }
+/* 手册入口 */
+.readmore { margin: 16px 0 0; }
+.readmore-link {
+  display: inline-block; border: 1px solid var(--gold-dim); color: var(--gold);
+  padding: 7px 16px; font-size: 13px; letter-spacing: .08em;
+}
+.readmore-link:hover { background: rgba(201,162,39,.1); border-color: var(--gold); }
